@@ -1,71 +1,135 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Lenguaje de Programación II</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FINESI · Facultad de Ingeniería Estadística e Informática · UNA Puno</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <style>
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  body { font-family: Calibri, "Segoe UI", Arial, sans-serif; background: #f5f6fa; color: #1f2340; line-height: 1.6; }
-  header { background: linear-gradient(135deg, #0f1e4a, #36307a); color: #fff; text-align: center; padding: 56px 16px; border-bottom: 5px solid #c9a227; }
-  header h1 { font-size: clamp(1.8rem, 5vw, 2.8rem); }
-  header p { color: #e8d48b; font-size: 1.15rem; }
-  nav { background: #0f1e4a; text-align: center; padding: 10px; }
-  nav a { color: #fff; text-decoration: none; margin: 0 14px; }
-  nav a:hover, nav a:focus { color: #c9a227; }
-  main { max-width: 800px; margin: 0 auto; padding: 24px 16px; }
-  section { background: #fff; border-radius: 10px; padding: 24px; margin-bottom: 20px; box-shadow: 0 2px 8px rgba(15,30,74,.1); }
-  h2 { color: #0f1e4a; border-left: 5px solid #c9a227; padding-left: 10px; margin-bottom: 14px; }
-  table { width: 100%; border-collapse: collapse; }
-  th, td { text-align: left; padding: 10px; }
-  th { background: #36307a; color: #fff; }
-  tbody tr:nth-child(even) { background: #eef0f8; }
-  footer { text-align: center; padding: 18px; background: #0f1e4a; color: #e8d48b; }
+:root{--bg:#f4f6f9;--surface:#fff;--ink:#12233a;--muted:#51627a;--brand:#0d2f57;--brand-ink:#fff;--gold:#b9831f;--line:#d6dde8;--hero:#0d2f57;--hero-ink:#fff;--hero-line:#5f87b8;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b1522;--surface:#122035;--ink:#e8eef7;--muted:#9fb0c7;--brand:#7fb0ea;--brand-ink:#0b1522;--gold:#e0b04d;--line:#26384f;--hero:#081423;--hero-line:#4a76aa}}
+:root[data-theme="dark"]{--bg:#0b1522;--surface:#122035;--ink:#e8eef7;--muted:#9fb0c7;--brand:#7fb0ea;--brand-ink:#0b1522;--gold:#e0b04d;--line:#26384f;--hero:#081423;--hero-line:#4a76aa}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.7 "Source Serif 4",Georgia,serif}
+h1,h2,h3,nav,.btn{font-family:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+header{position:sticky;top:0;z-index:20;background:var(--hero);color:var(--hero-ink);padding-top:env(safe-area-inset-top,0px)}
+.bar{max-width:1100px;margin:auto;padding:.8rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap}
+.brand{font:800 1.15rem "Bricolage Grotesque",sans-serif;text-decoration:none;letter-spacing:.01em}
+.brand span{color:var(--gold);}
+nav{display:flex;gap:1.3rem;font-size:.95rem;font-weight:500}
+nav a{text-decoration:none;opacity:.9}nav a:hover{opacity:1;text-decoration:underline}
+.hero{background:var(--hero);color:var(--hero-ink);position:relative;overflow:hidden}
+.hero .in{max-width:1100px;margin:auto;padding:5rem 1.25rem 7rem;position:relative;z-index:2}
+.hero p.k{margin:0 0 1rem;color:var(--gold);font:600 1rem "Bricolage Grotesque",sans-serif}
+h1{font-size:clamp(2.3rem,6.2vw,4.6rem);line-height:1.04;margin:0 0 1.4rem;font-weight:800;max-width:15ch;letter-spacing:-.02em}
+.hero p.l{max-width:56ch;font-size:1.15rem;opacity:.92;margin:0 0 2rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:4px;font-weight:700;text-decoration:none;background:var(--gold);color:#101c2d}
+.btn.o{background:none;color:var(--hero-ink);border:1.5px solid var(--hero-line);margin-left:.6rem}
+.waves{position:absolute;left:0;right:0;bottom:0;width:100%;height:240px;z-index:1}
+section{max-width:1100px;margin:auto;padding:4.5rem 1.25rem}
+h2{font-size:clamp(1.7rem,3.5vw,2.4rem);line-height:1.15;margin:0 0 1rem;color:var(--brand);letter-spacing:-.01em}
+.lead{max-width:62ch;color:var(--muted)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:2.5rem;margin-top:2.5rem}
+h3{margin:0 0 .4rem;font-size:1.2rem}
+.cols p{margin:0;color:var(--muted)}
+.cols>div{border-top:3px solid var(--gold);padding-top:1rem}
+.band{background:var(--surface);border-block:1px solid var(--line)}
+.band section{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem;align-items:start}
+@media(max-width:760px){.band section{grid-template-columns:1fr}.btn.o{margin:.6rem 0 0}}
+ul.l{list-style:none;margin:0;padding:0}
+ul.l li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+ul.l li:last-child{border:0}
+ul.l b{font-family:"Bricolage Grotesque",sans-serif;display:block;color:var(--ink)}
+ul.l span{color:var(--muted)}
+.contact{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:2rem;margin-top:2rem}
+.contact p{margin:.2rem 0;color:var(--muted)}
+.contact b{font-family:"Bricolage Grotesque",sans-serif;color:var(--ink)}
+footer{background:var(--hero);color:var(--hero-ink);padding:2rem 1.25rem calc(2rem + env(safe-area-inset-bottom,0px));text-align:center;font-size:.92rem}
+footer p{margin:.2rem 0;opacity:.85}
+@media(prefers-reduced-motion:no-preference){.w1{animation:d 14s ease-in-out infinite alternate}.w2{animation:d 19s ease-in-out infinite alternate-reverse}}
+@keyframes d{to{transform:translateX(-90px)}}
 </style>
 </head>
 <body>
-
 <header>
-  <h1>Lenguaje de Programación II</h1>
-  <p>Análisis y Diseño de Sistemas de Información</p>
+ <div class="bar">
+  <a class="brand" href="#inicio">FINESI <span>·</span> UNA Puno</a>
+  <nav aria-label="Principal"><a href="#facultad">Facultad</a><a href="#escuela">Escuela profesional</a><a href="#areas">Áreas</a><a href="#contacto">Contacto</a></nav>
+ </div>
 </header>
 
-<nav>
-  <a href="#estudiante">Estudiante</a>
-  <a href="#curso">El curso</a>
-  <a href="#temas">Temas</a>
-</nav>
-
 <main>
-  <section id="estudiante">
-    <h2>Estudiante</h2>
-    <p><strong>Nombre:</strong> Cristian Melanio Chavez Quispe</p>
-    <p><strong>Carrera:</strong> Análisis y Diseño de Sistemas de Información</p>
-  </section>
+<div class="hero" id="inicio">
+ <div class="in">
+  <p class="k">Universidad Nacional del Altiplano · Puno, Perú</p>
+  <h1>Facultad de Ingeniería Estadística e Informática</h1>
+  <p class="l">Formamos profesionales que convierten datos y software en decisiones útiles para el Altiplano y para el país.</p>
+  <a class="btn" href="#escuela">Conoce la escuela profesional</a><a class="btn o" href="#contacto">Contáctanos</a>
+ </div>
+ <svg class="waves" viewBox="0 0 1440 240" preserveAspectRatio="none" aria-hidden="true">
+  <g fill="none" stroke="var(--hero-line)" stroke-width="1.6">
+   <path class="w1" d="M-200 90 C-50 40 100 140 260 90 S560 40 720 90 1020 140 1180 90 1480 40 1640 90"/>
+   <path class="w2" d="M-200 130 C-50 80 100 180 260 130 S560 80 720 130 1020 180 1180 130 1480 80 1640 130" opacity=".7"/>
+   <path class="w1" d="M-200 170 C-50 120 100 220 260 170 S560 120 720 170 1020 220 1180 170 1480 120 1640 170" opacity=".45"/>
+  </g>
+  <path d="M0 215 C240 190 480 230 720 205 S1200 190 1440 215 V240 H0Z" fill="var(--bg)"/>
+ </svg>
+</div>
 
-  <section id="curso">
-    <h2>Sobre el curso</h2>
-    <p>Este curso profundiza en la programación, aplicando buenas prácticas para construir soluciones ordenadas, reutilizables y fáciles de mantener.</p>
-  </section>
+<section id="facultad">
+ <h2>Datos e informática, con raíz en el Altiplano</h2>
+ <p class="lead">La FINESI es la unidad académica de la Universidad Nacional del Altiplano dedicada a la estadística y la informática. Combina el análisis riguroso de datos con el desarrollo de sistemas de información, para resolver problemas reales de la región.</p>
+ <div class="cols">
+  <div><h3>Formación</h3><p>Enseñanza basada en proyectos, con práctica en laboratorio desde los primeros ciclos.</p></div>
+  <div><h3>Investigación</h3><p>Estudios aplicados en estadística, ciencia de datos y tecnologías de la información.</p></div>
+  <div><h3>Proyección social</h3><p>Soluciones tecnológicas y análisis de datos al servicio de instituciones y comunidades.</p></div>
+ </div>
+</section>
 
-  <section id="temas">
-    <h2>Temas</h2>
-    <table>
-      <thead>
-        <tr><th>N.º</th><th>Tema</th><th>Descripción</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>1</td><td>Clases y objetos</td><td>Atributos, métodos y constructores</td></tr>
-        <tr><td>2</td><td>Encapsulamiento</td><td>Control de acceso a los datos</td></tr>
-        <tr><td>3</td><td>Herencia</td><td>Reutilización de código entre clases</td></tr>
-        <tr><td>4</td><td>Polimorfismo</td><td>Un mismo método con distintos comportamientos</td></tr>
-        <tr><td>5</td><td>Plantillas</td><td>Código genérico para varios tipos de datos</td></tr>
-      </tbody>
-    </table>
-  </section>
+<div class="band" id="escuela">
+ <section>
+  <div>
+   <h2>Escuela Profesional de Ingeniería Estadística e Informática</h2>
+   <p class="lead">Una carrera que une la base matemática de la estadística con la construcción de software y sistemas.</p>
+  </div>
+  <ul class="l">
+   <li><b>Estadística y probabilidades</b><span>Modelos, inferencia y análisis multivariado.</span></li>
+   <li><b>Programación e ingeniería de software</b><span>Desarrollo de aplicaciones, bases de datos y arquitectura de sistemas.</span></li>
+   <li><b>Ciencia de datos</b><span>Minería de datos, aprendizaje automático y visualización.</span></li>
+   <li><b>Redes y seguridad</b><span>Infraestructura, comunicaciones y protección de la información.</span></li>
+  </ul>
+ </section>
+</div>
+
+<section id="areas">
+ <h2>Dónde trabaja un egresado</h2>
+ <div class="cols">
+  <div><h3>Sector público</h3><p>Gestión de información, estadística oficial y gobierno digital.</p></div>
+  <div><h3>Empresa privada</h3><p>Análisis de negocio, desarrollo de software y sistemas de información.</p></div>
+  <div><h3>Investigación y docencia</h3><p>Proyectos científicos, consultoría y formación universitaria.</p></div>
+ </div>
+</section>
+
+<div class="band" id="contacto">
+ <section style="display:block">
+  <h2>Contacto</h2>
+  <div class="contact">
+   <div><b>Ubicación</b><p>Ciudad Universitaria, UNA Puno</p><p>Puno, Perú</p></div>
+   <div><b>Sitio institucional</b><p>unap.edu.pe</p></div>
+   <div><b>Consultas</b><p>Atención en la oficina de la Facultad, en horario administrativo.</p></div>
+  </div>
+ </section>
+</div>
 </main>
 
-<footer>Lenguaje de Programación II · 2026</footer>
-
+<footer>
+ <p><strong>Universidad Nacional del Altiplano · Puno</strong></p>
+ <p>Facultad de Ingeniería Estadística e Informática</p>
+</footer>
 </body>
 </html>
